@@ -20,14 +20,14 @@ spec:
     spec:
       containers:
         - name: ms-orders
-          image: ghcr.io/arieldevops2026/tfm-ms-orders@sha256:4dd02e9f100905867b70598a7ba2af5ca195aaf8d88855ea5c0c2b1db64bb213
+          image: ghcr.io/arieldevops2026/tfm-ms-orders@sha256:b76e96441ea4fb5269f9c4c80b126f324d6e84f288802205d048e0fbdd0184b4
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
               containerPort: 18000
           env:
             - name: APP_VERSION
-              value: "fee5d1a"
+              value: "577b4b9"
             - name: APP_ENVIRONMENT
               value: "k3s-local"
             - name: QUARKUS_OTEL_SDK_DISABLED
