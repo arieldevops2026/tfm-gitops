@@ -222,9 +222,11 @@ spec:
               value: "false"
             - name: GF_ANALYTICS_CHECK_FOR_UPDATES
               value: "false"
-            # Se sirve bajo /grafana para colgarlo del mismo Ingress de Traefik
+            # Se sirve bajo /grafana para colgarlo del mismo Ingress de Traefik.
+            # El host no se fija: Grafana lo completa con sus variables, así el mismo manifiesto
+            # sirve en la VM local, en la EC2 o a través de un túnel de SSM.
             - name: GF_SERVER_ROOT_URL
-              value: "http://192.168.56.20/grafana/"
+              value: "%(protocol)s://%(domain)s:%(http_port)s/grafana/"
             - name: GF_SERVER_SERVE_FROM_SUB_PATH
               value: "true"
           ports:
