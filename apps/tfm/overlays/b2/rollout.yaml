@@ -1,5 +1,7 @@
 # ESCENARIO B2: canary con pasos de tiempo fijos, SIN análisis de SLO.
 # Avanza aunque la versión nueva falle: es la comparación frente a B1.
+# Cada etapa dura 6 min, igual que en B1 (1 min de estabilización + 5 min de análisis),
+# para que la única diferencia entre B2 y B1 sea la decisión basada en SLO.
 apiVersion: argoproj.io/v1alpha1
 kind: Rollout
 metadata:
@@ -23,7 +25,7 @@ spec:
           weightedTraefikServiceName: ms-orders-weighted
       steps:
         - setWeight: 10
-        - pause: {duration: 1m}
+        - pause: {duration: 6m}
         - setWeight: 50
-        - pause: {duration: 1m}
+        - pause: {duration: 6m}
         # tras el último paso la versión nueva pasa al 100 %
